@@ -9,26 +9,22 @@ on:
     - cron: 0 2 * * * # run at 2 AM UTC
 
 jobs:
-  uses: RalfG/python-wheels-manylinux-build@v0.4.2
-  with:
-    python-versions: "cp36-cp36m cp37-cp37m cp38-cp38m cp39-cp39m cp310-cp-cp310"
-
-  steps:
-    - name: Cancel Workflow Action
-      uses: styfle/cancel-workflow-action@0.9.1
-    - uses: actions/checkout@v2
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v2
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-      run: |
-        pip install setuptools wheel twine
-        pip install -e . --no-index
-    - name: Test with pytest
-      run: |
-        python testdata/pymod/import_db.py
-        python testdata/pymod/import_rdb.py
-        python testdata/pymod/import_tl.py
-        python testdata/pymod/import_lib.py
-        python testdata/pymod/pya_tests.py
+  tests:
+    steps:
+      - name: Cancel Workflow Action
+        uses: styfle/cancel-workflow-action@0.9.1
+      - uses: actions/checkout@v2
+      - uses: RalfG/python-wheels-manylinux-build@v0.4.2
+        with:
+          python-versions: "cp36-cp36m cp37-cp37m cp38-cp38m cp39-cp39m cp310-cp-cp310"
+      - name: Install dependencies
+        run: |
+          pip install setuptools wheel twine
+          pip install -e . --no-index
+      - name: Test with pytest
+        run: |
+          python testdata/pymod/import_db.py
+          python testdata/pymod/import_rdb.py
+          python testdata/pymod/import_tl.py
+          python testdata/pymod/import_lib.py
+          python testdata/pymod/pya_tests.py
