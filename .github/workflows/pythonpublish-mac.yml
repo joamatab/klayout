@@ -18,7 +18,7 @@ jobs:
         uses: actions/checkout@master
       - name: Build the macOS wheels
         run: |
-          pip3 install klayout --no-index -f dist
+          pip3 install -e . --no-index
       - name: Build and publish
         env:
           TWINE_USERNAME: ${{ secrets.PYPI_USERNAME }}
